@@ -84,6 +84,19 @@ export function applySiteCorrections(root = 'dist') {
   js = replaceExactly(js, '{days:"Friday",time:"9:00 AM - 5:00 PM"}', '{days:"Friday",time:' + fridayTime + '}');
   js = replaceExactly(js, 'dayOfWeek:["Friday"],opens:"09:00",closes:"17:00"', 'dayOfWeek:["Friday"],opens:"09:00",closes:(' + easternDate + '<"20261204"?"17:00":"13:00")');
   js = replaceExactly(js, 'Friday 9 AM–5 PM', 'regular Friday office hours 9 AM–5 PM through November (closed November 27); starting December 4, 9 AM–1 PM', 2);
+  // Apply the clinic wordmark to the public concierge without changing its backend.
+  js = replaceExactly(js, "\"aria-label\":\"KelliAI assistant\"", "\"aria-label\":\"Balanced Wellness concierge\"");
+  js = replaceExactly(js, "t?\"Close KelliAI chat\":\"Ask KelliAI\"", "t?\"Close Balanced chat\":\"Chat with Balanced\"");
+  js = replaceExactly(js, "children:t?\"Close chat\":\"Ask KelliAI\"", "children:t?\"Close chat\":\"Chat with Balanced\"");
+  js = replaceExactly(js, "\"aria-label\":\"Close KelliAI chat\"", "\"aria-label\":\"Close Balanced chat\"");
+  js = replaceExactly(js, "\"aria-label\":\"Message KelliAI\"", "\"aria-label\":\"Message Balanced Wellness\"");
+  js = replaceExactly(js, "\"aria-label\":\"Send message to KelliAI\"", "\"aria-label\":\"Send message to Balanced Wellness\"");
+  js = replaceExactly(js, "Hey love! 💗 I'm KelliAI, your personal wellness coach at Balanced Wellness.", "Welcome to Balanced Wellness Medical Spa. How can we help today?");
+  js = replaceExactly(js, "n.jsx(\"p\",{className:\"font-semibold text-sm\",children:\"KelliAI\"})", "n.jsx(\"img\",{src:\"/images/balanced-official-logo.png\",alt:\"Balanced Wellness Medical Spa\",style:{width:\"130px\",height:\"36px\",objectFit:\"contain\",objectPosition:\"left center\"}})");
+  js = replaceExactly(js, "bg-gradient-to-r from-primary via-primary to-accent p-4 flex items-center justify-between text-white shrink-0", "p-4 flex items-center justify-between shrink-0\",style:{background:\"#faf4f1\",color:\"#30262b\"},\"data-balanced-concierge\":\"header");
+  js = replaceExactly(js, "className:\"text-xs text-white/80\",children:\"AI assistant · not medical advice\"", "className:\"text-xs\",children:\"Virtual concierge · not medical advice\"");
+  js = replaceExactly(js, "className:\"text-white/80 hover:text-white hover:bg-white/10 rounded-lg p-1 transition-colors\",children:n.jsx(Wr", "className:\"rounded-lg p-1 transition-colors\",children:n.jsx(Wr");
+  js = replaceExactly(js, "n.jsx(\"div\",{className:\"w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center ring-2 ring-white/30\",children:n.jsx(RN,{className:\"w-5 h-5\"})}),", "");
   const cacheKey = createHash('sha256').update(js).digest('hex').slice(0, 16);
 
   const routes = {

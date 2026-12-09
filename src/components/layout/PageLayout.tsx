@@ -30,6 +30,10 @@ export function PageLayout({ children }: PageLayoutProps) {
             <p style={{ margin: "0 0 7px", fontSize: "11px", letterSpacing: ".18em", textTransform: "uppercase" }}>Jonesborough · Now booking</p>
             <p style={{ margin: "0 0 5px", fontFamily: "Georgia, serif", fontSize: "30px", lineHeight: 1.2 }}>New Head Spa</p>
             <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.5 }}><a className="underline underline-offset-4" href="tel:+14236462169">Call (423) 646-2169 to book your Head Spa appointment</a></p>
+            <p style={{ margin: "12px 0 0", fontSize: "14px", lineHeight: 1.5 }}>
+              <strong>Aesthetics in Jonesborough</strong><br />
+              Botox, Dysport and Daxxify, lip and dermal fillers, IPL photofacials, laser skin rejuvenation, RF microneedling and skin tightening.
+            </p>
           </aside>
         )}
         {children}

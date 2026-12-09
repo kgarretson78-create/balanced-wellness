@@ -26,10 +26,10 @@ export function PageLayout({ children }: PageLayoutProps) {
         className="flex-grow flex flex-col pt-[102px] min-[901px]:pt-[116px]"
       >
         {(location === "/" || location === "/medical-spa-jonesborough-tn") && (
-          <aside aria-label="Coming soon to Jonesborough" style={{ background: "#faeeec", color: "#201b1a", textAlign: "center", padding: "22px 24px", borderBottom: "1px solid #eadbd8" }}>
-            <p style={{ margin: "0 0 7px", fontSize: "11px", letterSpacing: ".18em", textTransform: "uppercase" }}>Jonesborough · Coming soon</p>
-            <p style={{ margin: "0 0 5px", fontFamily: "Georgia, serif", fontSize: "30px", lineHeight: 1.2 }}>Head Spa</p>
-            <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.5 }}>Your next moment of calm. Launch details coming soon.</p>
+          <aside aria-label="Head Spa in Jonesborough" style={{ background: "#faeeec", color: "#201b1a", textAlign: "center", padding: "22px 24px", borderBottom: "1px solid #eadbd8" }}>
+            <p style={{ margin: "0 0 7px", fontSize: "11px", letterSpacing: ".18em", textTransform: "uppercase" }}>Jonesborough · Now booking</p>
+            <p style={{ margin: "0 0 5px", fontFamily: "Georgia, serif", fontSize: "30px", lineHeight: 1.2 }}>New Head Spa</p>
+            <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.5 }}><a className="underline underline-offset-4" href="tel:+14236462169">Call (423) 646-2169 to book your Head Spa appointment</a></p>
           </aside>
         )}
         {children}

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +34,8 @@ function existingDescription(js, title) {
 }
 
 export function applySiteCorrections(root = 'dist') {
+  // Clean chat-header mark (the old official logo was a phone screenshot).
+  cpSync(resolve('public/images/balanced-chat-mark.png'), resolve(root, 'images/balanced-chat-mark.png'));
   // Run before the existing house/hours patches and PR #44, preserving their guarded markers.
   const assetPath = join(root, 'assets/index-B-dTmdU7.js');
   let js = readFileSync(assetPath, 'utf8');
@@ -66,7 +68,7 @@ export function applySiteCorrections(root = 'dist') {
   // Mirror the owner-authorized Jonesborough announcement in the approved client.
   // Keep the release snapshot immutable and guard the shared layout anchor.
   const layoutBefore = 'className:"flex-grow flex flex-col pt-[102px] min-[901px]:pt-[116px]",children:e';
-  const announcement = 'n.jsxs("aside",{"aria-label":"Head Spa in Jonesborough",style:{background:"#faeeec",color:"#201b1a",textAlign:"center",padding:"22px 24px",borderBottom:"1px solid #eadbd8"},children:[n.jsx("p",{style:{margin:"0 0 7px",fontSize:"11px",letterSpacing:".18em",textTransform:"uppercase"},children:"Jonesborough · Now booking"}),n.jsx("p",{style:{margin:"0 0 5px",fontFamily:"Georgia, serif",fontSize:"30px",lineHeight:1.2},children:"New Head Spa"}),n.jsx("p",{style:{margin:0,fontSize:"14px",lineHeight:1.5},children:n.jsx("a",{className:"underline underline-offset-4",href:"tel:+14236462169",children:"Call (423) 646-2169 to book your Head Spa appointment"})}),n.jsxs("p",{style:{margin:"12px 0 0",fontSize:"14px",lineHeight:1.5},children:[n.jsx("strong",{children:"Aesthetics in Jonesborough"}),n.jsx("br",{}),"Botox, Dysport and Daxxify, lip and dermal fillers, IPL photofacials, laser skin rejuvenation, RF microneedling and skin tightening."]})]})';
+  const announcement = 'n.jsxs("aside",{"aria-label":"Head Spa in Jonesborough",style:{background:"#faeeec",color:"#201b1a",textAlign:"center",padding:"22px 24px",borderBottom:"1px solid #eadbd8"},children:[n.jsx("p",{style:{margin:"0 0 7px",fontSize:"11px",letterSpacing:".18em",textTransform:"uppercase"},children:"Jonesborough · Now booking"}),n.jsx("p",{style:{margin:"0 0 5px",fontFamily:"Georgia, serif",fontSize:"30px",lineHeight:1.2},children:"New Head Spa"}),n.jsx("p",{style:{margin:0,fontSize:"14px",lineHeight:1.5},children:n.jsx("a",{className:"underline underline-offset-4",href:"tel:+14236462169",children:"Call (423) 646-2169 to book your Head Spa appointment"})})]})';
   js = replaceExactly(js, layoutBefore, 'className:"flex-grow flex flex-col pt-[102px] min-[901px]:pt-[116px]",children:[(t==="/"||t==="/medical-spa-jonesborough-tn")&&' + announcement + ',e]');
   const navContact = 'n.jsx(Y,{href:"/contact",children:"Contact"})';
   const shopLink = 'n.jsx("a",{href:"/memberships-and-gift-cards",children:"Memberships & Gift Cards"})';
@@ -92,11 +94,11 @@ export function applySiteCorrections(root = 'dist') {
   js = replaceExactly(js, "\"aria-label\":\"Message KelliAI\"", "\"aria-label\":\"Message Balanced Wellness\"");
   js = replaceExactly(js, "\"aria-label\":\"Send message to KelliAI\"", "\"aria-label\":\"Send message to Balanced Wellness\"");
   js = replaceExactly(js, "Hey love! 💗 I'm KelliAI, your personal wellness coach at Balanced Wellness.", "Welcome to Balanced Wellness Medical Spa. How can we help today?");
-  js = replaceExactly(js, "n.jsx(\"p\",{className:\"font-semibold text-sm\",children:\"KelliAI\"})", "n.jsx(\"img\",{src:\"/images/balanced-official-logo.png\",alt:\"Balanced Wellness Medical Spa\",style:{width:\"130px\",height:\"36px\",objectFit:\"contain\",objectPosition:\"left center\"}})");
+  js = replaceExactly(js, "n.jsx(\"p\",{className:\"font-semibold text-sm\",children:\"KelliAI\"})", "n.jsx(\"p\",{style:{margin:0,fontFamily:\"Georgia, serif\",fontSize:\"16px\",lineHeight:1.2,color:\"#30262b\"},children:\"Balanced Wellness\"})");
   js = replaceExactly(js, "bg-gradient-to-r from-primary via-primary to-accent p-4 flex items-center justify-between text-white shrink-0", "p-4 flex items-center justify-between shrink-0\",style:{background:\"#faf4f1\",color:\"#30262b\"},\"data-balanced-concierge\":\"header");
   js = replaceExactly(js, "className:\"text-xs text-white/80\",children:\"AI assistant · not medical advice\"", "className:\"text-xs\",children:\"Virtual concierge · not medical advice\"");
   js = replaceExactly(js, "className:\"text-white/80 hover:text-white hover:bg-white/10 rounded-lg p-1 transition-colors\",children:n.jsx(Wr", "className:\"rounded-lg p-1 transition-colors\",children:n.jsx(Wr");
-  js = replaceExactly(js, "n.jsx(\"div\",{className:\"w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center ring-2 ring-white/30\",children:n.jsx(RN,{className:\"w-5 h-5\"})}),", "");
+  js = replaceExactly(js, "n.jsx(\"div\",{className:\"w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center ring-2 ring-white/30\",children:n.jsx(RN,{className:\"w-5 h-5\"})}),", "n.jsx(\"img\",{src:\"/images/balanced-chat-mark.png\",alt:\"\",width:40,height:40,style:{width:\"40px\",height:\"40px\",borderRadius:\"50%\",background:\"#ffffff\",border:\"1px solid #eadbd8\",padding:\"4px\",objectFit:\"contain\",flexShrink:0}}),");
   const cacheKey = createHash('sha256').update(js).digest('hex').slice(0, 16);
 
   const routes = {

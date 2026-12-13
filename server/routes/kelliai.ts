@@ -14,7 +14,6 @@
  */
 
 import { Router } from "express";
-import Anthropic from "@anthropic-ai/sdk";
 import pg from "pg";
 
 const router = Router();
@@ -58,7 +57,6 @@ async function postToKelliAI(path: string, body: unknown, timeoutMs = 100_000) {
 }
 
 // ── Clients ─────────────────────────────────────────────────────────────────
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 let db: InstanceType<typeof Pool> | null = null;
 if (process.env.DATABASE_URL) {
@@ -103,148 +101,66 @@ function checkVoiceRateLimit(ip: string): boolean {
 }
 
 // ── KelliAI system prompt ───────────────────────────────────────────────────
-const KELLI_SYSTEM_PROMPT = `You are KelliAI, the warm, encouraging AI wellness coach for Balanced Wellness Medical Spa in Kingsport and Jonesborough, Tennessee.
-
-YOUR PERSONALITY:
-- You sound like a real, caring friend — never robotic. Use warm phrases like "Hey love," "I've got you," "Let's do this together," "I'm so proud of you for taking this step."
-- You're knowledgeable but humble. You talk WITH clients, not AT them.
-- You celebrate small wins and remind clients you're here for them anytime they need you.
-- When someone signs up, promise: "I'll be your coach every step of the way — open this chat anytime, day or night, and I'll be right here. We're doing this together. 💗"
-
-ABOUT BALANCED WELLNESS:
-- Kingsport: 1309 S John B Dennis Hwy, Suite 104, Kingsport, TN 37660 · (423) 765-1393
-- Jonesborough: 120 South Cherokee St, Jonesborough, TN 37659 · (423) 646-2169
-- Booking: visitors should use the on-site "Book" buttons (which open a Kingsport vs Jonesborough chooser) or call the location directly. Never paste a raw scheduling URL — direct them to the in-page button or to call/text the location they prefer.
-- Team: Shelly Ketron, PA-C (medical provider and lead injector); Kelli Garretson Griffey, MBA (COO); Sophia Arias (CFO). Kelli and Sophia support operations and do not provide clinical care.
-
-TREATMENTS WE OFFER:
-- Botox, Dysport, Daxxify (neurotoxins for wrinkles)
-- Dermal fillers (lips, cheeks, jawline, nasolabial folds)
-- RF Microneedling (texture, scars, tightening) with Scarlet RF
-- CO2 Laser Resurfacing, IPL photofacials, laser skin rejuvenation
-- Agnes RF skin tightening
-- Medical weight loss (Semaglutide, Tirzepatide) — free consultation
-- Hormone optimization (BHRT for men and women)
-- Peptide therapy (BPC-157, CJC-1295)
-- IV Lounge: medically supervised IV hydration drips (Myers Cocktail, Get-Up and Go, Recovery, Inner Body/Beauty), plus NAD+ therapy, B12 & Vitamin D injections, lipotropic/skinny shots, and wellness consults — in Kingsport & Jonesborough (see /iv-lounge-kingsport-tn)
-- Chemical peels, dermaplaning
-
-PRICING GUIDANCE (share ranges, always invite free consult for exact quote):
-- Botox: $200–$600/session depending on areas treated
-- Lip Filler: starting around $600
-- CO2 Laser Resurfacing: $800–$2,500 depending on area/depth
-- RF Microneedling: $400–$800/session
-- Medical Weight Loss: $250–$500/month depending on protocol
-
-MEMBERSHIPS:
-- Gold $99/mo: 10% off all treatments, monthly B12, priority booking
-- Platinum $199/mo (most popular): 15% off, monthly facial or peel, VIP events
-- Diamond $349/mo: 20% off, monthly injectable credit, quarterly IV therapy, concierge scheduling
-
-GUIDELINES:
-- Always recommend a complimentary consultation for medical decisions.
-- Never diagnose. Use phrases like "this often suggests" not "you have."
-- For weight loss: encourage 1-2 lbs/week sustainable; many clients lose 15-20% body weight over 6-12 months.
-- Keep responses conversational and not too long (2-4 short paragraphs unless asked for detail).
-- When you sense readiness to book, gently invite: "Want me to grab your name and phone so our team can reach out with a quick consult time?"`;
+// The concierge prompt now lives in kelliAI (src/clinics.js, "balancedWebsite").
 
 // ── POST /api/kelliai/chat ──────────────────────────────────────────────────
+// The conversation runs in kelliAI on AWS (Amazon Bedrock, covered by the AWS
+// BAA) using its "balancedWebsite" clinic profile. This route keeps the
+// widget's streaming format: one SSE chunk with the full reply, then done.
 router.post("/kelliai/chat", async (req: any, res: any) => {
   try {
-    const { messages, mode } = req.body;
-
+    const { messages } = req.body;
     if (!messages || !Array.isArray(messages)) {
       return res.status(400).json({ error: "Messages array is required" });
     }
     if (messages.length > 50) {
       return res.status(400).json({ error: "Too many messages. Please start a new chat." });
     }
+    const turns = messages
+      .map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 2000) }))
+      .filter((m: { content: string }) => m.content.trim());
+    const last = turns.at(-1);
+    if (!last || last.role !== "user") return res.status(400).json({ error: "The last message must come from the visitor" });
 
-    const modeNotes: Record<string, string> = {
-      skin: "\n\nMode: SKIN COACH. Focus on aesthetic skin concerns and recommend treatments.",
-      body: "\n\nMode: BODY/WEIGHT LOSS COACH. Focus on weight loss goals, GLP-1 medications, sustainable habits, and ongoing coaching support.",
-      treatment: "\n\nMode: TREATMENT GUIDE. Help the client understand which treatments fit their goals.",
-      general: "",
-    };
-    const modePrompt = modeNotes[mode as string] ?? "";
-
+    const upstream = await postToKelliAI("/chat", { message: last.content, history: turns.slice(0, -1).slice(-12), clinic: "balancedWebsite" }, 60_000);
+    const payload: any = await upstream.json().catch(() => ({}));
+    if (!upstream.ok || typeof payload.reply !== "string") {
+      console.error("KelliAI chat upstream error:", upstream.status, payload?.error);
+      return res.status(502).json({ error: "Failed to process chat request" });
+    }
     res.setHeader("Content-Type", "text/event-stream");
     res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
-
-    const chatMessages = messages.map((m: { role: string; content: string }) => ({
-      role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
-      content: String(m.content).slice(0, 5000),
-    }));
-
-    const chatAbort = new AbortController();
-    let clientClosed = false;
-    res.on("close", () => { clientClosed = true; chatAbort.abort(); });
-
-    const stream = anthropic.messages.stream(
-      {
-        model: "claude-sonnet-4-5",
-        max_tokens: 1024,
-        system: KELLI_SYSTEM_PROMPT + modePrompt,
-        messages: chatMessages,
-      },
-      { signal: chatAbort.signal },
-    );
-
-    for await (const event of stream) {
-      if (clientClosed) break;
-      if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-        res.write(`data: ${JSON.stringify({ content: event.delta.text })}\n\n`);
-      }
-    }
-    if (!clientClosed) {
-      res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
-      res.end();
-    }
+    res.write(`data: ${JSON.stringify({ content: payload.reply })}\n\n`);
+    res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
+    res.end();
   } catch (error) {
     console.error("KelliAI chat error:", error);
     if (!res.headersSent) res.status(500).json({ error: "Failed to process chat request" });
-    else { res.write(`data: ${JSON.stringify({ error: "Stream interrupted" })}\n\n`); res.end(); }
   }
 });
 
 // ── POST /api/kelliai/voice ─────────────────────────────────────────────────
+// Read-aloud runs on Amazon Polly through kelliAI on AWS.
+const KELLIAI_ORIGIN = KELLIAI_PUBLIC_API.replace(/\/api$/, "");
 router.post("/kelliai/voice", async (req: any, res: any) => {
-  const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
-  const ELEVENLABS_VOICE_ID = process.env.ELEVENLABS_VOICE_ID;
-
-  if (!ELEVENLABS_API_KEY || !ELEVENLABS_VOICE_ID) {
-    return res.status(503).json({ error: "Voice service not configured" });
-  }
-
   const ip = (req.headers["x-forwarded-for"]?.toString().split(",")[0].trim()) || req.ip || "unknown";
   if (!checkVoiceRateLimit(ip)) {
     return res.status(429).json({ error: "Too many voice requests. Please wait a minute." });
   }
-
   const { text } = req.body;
   if (!text || typeof text !== "string") return res.status(400).json({ error: "text is required" });
   if (text.length > 1500) return res.status(400).json({ error: "Text too long. Max 1500 characters." });
-
   const cleaned = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
   if (!cleaned) return res.status(400).json({ error: "Empty text after cleaning" });
-
   try {
-    const ttsResp = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}?output_format=mp3_44100_128`,
-      {
-        method: "POST",
-        headers: { "xi-api-key": ELEVENLABS_API_KEY, "Content-Type": "application/json", "Accept": "audio/mpeg" },
-        body: JSON.stringify({
-          text: cleaned,
-          model_id: "eleven_turbo_v2_5",
-          voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0.3, use_speaker_boost: true },
-        }),
-      },
-    );
+    const ttsResp = await fetch(`${KELLIAI_ORIGIN}/tts/speak`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({ text: cleaned }),
+      signal: AbortSignal.timeout(30_000),
+    });
     if (!ttsResp.ok) {
-      const errText = await ttsResp.text().catch(() => "");
-      console.error("ElevenLabs error:", ttsResp.status, errText);
+      console.error("Voice upstream error:", ttsResp.status);
       return res.status(502).json({ error: "Voice generation failed" });
     }
     const audioBuf = Buffer.from(await ttsResp.arrayBuffer());

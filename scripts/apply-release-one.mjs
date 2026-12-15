@@ -162,15 +162,9 @@ B('Yt={kingsport:{id:"kingsport"', 'Yt={kingsport:{id:"kingsport"');
 B("bookingUrl:kT", "bookingUrl:kT");
 B("bookingUrl:NT", "bookingUrl:NT");
 
-// Kelli works for the management company, not the medical practice.
+// The founder entry listed Kelli as founder of the medical business; her bio keeps
+// her role as COO of the practices, as she confirmed on 2026-12-15.
 B('founder:{"@type":"Person",name:"Kelli Griffey",jobTitle:"COO"},', "");
-B('title:"COO · Founder of KelliAI · Healthcare Consultant"', 'title:"COO, Griffey Holdings · Founder of KelliAI · Healthcare Consultant"');
-B("Kelli Garretson Griffey serves as COO of Balanced Wellness Medical Spa and is the founder of KelliAI,",
-  "Kelli Garretson Griffey is COO of Griffey Holdings, the management company that supports Balanced Wellness Medical Spa's business operations, and the founder of KelliAI,");
-B("She helps lead operations, growth, technology, and patient experience across the practice while supporting the team's mission to deliver personalized, high-quality aesthetic and wellness care.",
-  "Through Griffey Holdings, she supports business operations, growth, technology, and the patient experience, while all clinical decisions stay with the practice's licensed medical providers.");
-B('alt:"Kelli Garretson Griffey, MBA, COO and Founder of KelliAI at Balanced Wellness Medical Spa."',
-  'alt:"Kelli Garretson Griffey, MBA, COO of Griffey Holdings and founder of KelliAI."');
 
 // Stephanie Childress no longer works at Balanced; her review comes off the homepage.
 B(',{name:"Stephanie Childress",reviewUrl:"https://share.google/WyGF532q3XYyu9P04",location:"Jonesborough",date:"2026-06-05",stars:5,text:"Providers are wonderful! fast service for IV therapy, great estheticians. Location/clinic is gorgeous. Highly recommend",sourceUrl:Ol[0].url}', "");

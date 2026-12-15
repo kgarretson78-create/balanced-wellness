@@ -120,6 +120,17 @@ app.get("/memberships-and-gift-cards", (_req, res) => {
   res.sendFile(path.resolve(process.cwd(), "public", "memberships-and-gift-cards", "index.html"));
 });
 
+// Duplicate location pages merged into one page each (release one, approved 2026-12-15).
+const permanentRedirects: Record<string, string> = {
+  "/kingsport-med-spa": "/medical-spa-kingsport-tn",
+  "/jonesborough-med-spa": "/medical-spa-jonesborough-tn",
+};
+app.get(Object.keys(permanentRedirects).flatMap((p) => [p, `${p}/`]), (req, res) => {
+  const target = permanentRedirects[req.path.replace(/\/+$/, "")];
+  const query = req.originalUrl.slice(req.path.length);
+  res.redirect(301, target + query);
+});
+
 // Prerendered route handler — registered BEFORE express.static so the static
 // middleware never sees these paths and never auto-redirects them to a
 // trailing-slash URL. For each request, if a file at dist/<slug>/index.html

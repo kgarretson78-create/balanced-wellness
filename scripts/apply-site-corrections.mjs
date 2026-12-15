@@ -82,6 +82,11 @@ export function applySiteCorrections(root = 'dist') {
   const makeNotice = (label, copy) => 'n.jsx("aside",{"aria-label":' + JSON.stringify(label) + ',style:{background:"#f8e9e7",color:"#201b1a",textAlign:"center",padding:"12px 22px",borderBottom:"1px solid #eadbd8",fontSize:"14px",lineHeight:1.45},children:' + JSON.stringify(copy) + '})';
   js = replaceExactly(js, 'children:[(t==="/"||t==="/medical-spa-jonesborough-tn")&&' + announcement + ',e]',
     'children:[(' + easternDate + '<"20261128")&&' + makeNotice("Thanksgiving hours", holiday) + ',(' + easternDate + '<"20261204")&&' + makeNotice("Kingsport Friday office hours", regularChange) + ',(t==="/"||t==="/medical-spa-jonesborough-tn")&&' + announcement + ',e]');
+  // Holiday offers link on the homepage, approved by Kelli on 2026-12-15. It shows
+  // through December 24 in clinic time and then disappears on its own.
+  const holidayLink = 'n.jsx("aside",{"aria-label":"Holiday offers",style:{background:"#40373b",color:"#fbf8f1",textAlign:"center",padding:"12px 22px",fontSize:"15px",lineHeight:1.45},children:n.jsxs("a",{href:"/holiday-offers",style:{color:"#fbf8f1",textDecoration:"underline",textUnderlineOffset:"4px"},children:["Holiday gift cards are 25% off through December 24. ",n.jsx("strong",{children:"See holiday offers"})]})})';
+  js = replaceExactly(js, ',(t==="/"||t==="/medical-spa-jonesborough-tn")&&' + announcement + ',e]',
+    ',(t==="/"&&' + easternDate + '<"20261225")&&' + holidayLink + ',(t==="/"||t==="/medical-spa-jonesborough-tn")&&' + announcement + ',e]');
   const fridayTime = '(' + easternDate + '<"20261204"?"9:00 AM - 5:00 PM (through November; December 4 onward: 9:00 AM - 1:00 PM)":"9:00 AM - 1:00 PM")';
   js = replaceExactly(js, '{days:"Friday",time:"9:00 AM - 5:00 PM"}', '{days:"Friday",time:' + fridayTime + '}');
   js = replaceExactly(js, 'dayOfWeek:["Friday"],opens:"09:00",closes:"17:00"', 'dayOfWeek:["Friday"],opens:"09:00",closes:(' + easternDate + '<"20261204"?"17:00":"13:00")');

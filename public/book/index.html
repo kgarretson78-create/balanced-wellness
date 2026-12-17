@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Now | Balanced Wellness Medical Spa Kingsport &amp; Jonesborough TN</title>
+<meta name="description" content="Book your visit at Balanced Wellness Medical Spa in Kingsport or Jonesborough, TN. Pick your location and treatment, then choose a time.">
+<link rel="canonical" href="https://www.balancedmedicalspa.com/book-now">
+<meta property="og:title" content="Book your visit | Balanced Wellness Medical Spa">
+<meta property="og:description" content="Pick your location and treatment, then choose a time at Balanced Wellness in Kingsport or Jonesborough.">
+<meta property="og:url" content="https://www.balancedmedicalspa.com/book-now">
+<meta property="og:image" content="https://www.balancedmedicalspa.com/images/locations/kingsport-reception.webp">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Open+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f3ec;color:#40373b;font:16px/1.55 'Open Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #211e1c;outline-offset:3px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#211e1c;margin:0}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ece6dc}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.top img{width:118px;height:auto;display:block}
+.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;color:#5e5357;transition:background .2s,color .2s}
+.tab:hover{background:#f3efe8;color:#211e1c}
+.tab[aria-current="page"]{background:#efebe4;color:#211e1c;font-weight:600}
+.call{white-space:nowrap;text-decoration:none;background:#211e1c;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;transition:transform .2s,background .2s}
+.call:hover{background:#000;transform:translateY(-1px)}
+
+/* Location sub bar */
+.sub{background:#fff;border-bottom:1px solid #ece6dc;font-size:14px}
+.sub-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;color:#5e5357;min-height:42px}
+.sub svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;flex:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3aa76d;margin-right:8px;box-shadow:0 0 0 0 rgba(58,167,109,.5);animation:pulse 2.4s infinite}
+.dot.closed{background:#b9aea8;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(58,167,109,.45)}70%{box-shadow:0 0 0 7px rgba(58,167,109,0)}100%{box-shadow:0 0 0 0 rgba(58,167,109,0)}}
+
+main{max-width:720px;margin:0 auto;padding:28px 20px 140px}
+
+/* Welcome card */
+.hello{background:#efebe4;border-radius:18px;padding:18px 20px;font-size:15px;display:flex;gap:14px;align-items:flex-start}
+.hello b{display:block;color:#211e1c;font-weight:600;margin-bottom:2px}
+.hello p{margin:0}
+
+/* Progress */
+.prog{display:flex;gap:8px;margin:26px 0 8px;list-style:none;padding:0}
+.prog li{flex:1;display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a0958f}
+.prog li::before{content:"";height:4px;border-radius:4px;background:#e4ddd2;transition:background .4s}
+.prog li.on{color:#211e1c}
+.prog li.on::before{background:#211e1c}
+
+/* Steps */
+.stage{position:relative}
+.step{padding-top:18px}
+.step h1,.step h2{font-size:clamp(28px,5vw,36px);line-height:1.15}
+.step .lead{margin:8px 0 22px;color:#5e5357}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;margin-bottom:6px;font-size:14px;font-weight:600;color:#5e5357;cursor:pointer;text-decoration:none}
+.back:hover{color:#211e1c}
+.js .step{display:none}
+.js .step.show{display:block;animation:stepIn .42s cubic-bezier(.2,.7,.2,1) both}
+.js .step.show.rev{animation-name:stepInRev}
+@keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes stepInRev{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.js .step.show .rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Location cards */
+.locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.loc{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #ece6dc;border-radius:20px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.loc:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgba(33,30,28,.35);border-color:#d9d0c4}
+.loc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.loc:hover img{transform:scale(1.03)}
+.loc .pic{overflow:hidden}
+.loc .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5e5357}
+.loc h3{font-size:24px}
+.loc .go{margin-top:8px;align-self:flex-start;background:#211e1c;color:#fff;font-weight:600;padding:10px 18px;border-radius:999px;font-size:14px}
+
+/* Treatment list */
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;font:inherit;font-size:15px;padding:13px 16px 13px 44px;border:1px solid #e1d9ce;border-radius:999px;background:#fff;color:#211e1c;transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:none;border-color:#211e1c;box-shadow:0 0 0 4px rgba(33,30,28,.08)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8d827c}
+.list{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:14px;text-decoration:none;background:#fff;border:1px solid #ece6dc;border-radius:16px;padding:16px 18px;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .2s,background .2s}
+.row:hover{transform:translateY(-2px);border-color:#d9d0c4;box-shadow:0 10px 26px -18px rgba(33,30,28,.4)}
+.row .t{flex:1;min-width:0}
+.row b{display:block;color:#211e1c;font-weight:600;font-size:16px}
+.row span.d{display:block;font-size:14px;color:#6f6560}
+.row .badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#f3e4df;color:#7a4a45;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.row .arr{flex:none;width:34px;height:34px;border-radius:50%;background:#f3efe8;display:grid;place-items:center;transition:background .2s,transform .2s}
+.row:hover .arr{background:#211e1c;color:#fff;transform:translateX(2px)}
+.row.picked{border-color:#211e1c;box-shadow:0 0 0 1px #211e1c}
+.row.picked .arr{background:#211e1c;color:#fff}
+.row.all{background:transparent;border-style:dashed}
+.none{display:none;padding:18px;text-align:center;color:#6f6560;font-size:15px}
+.note{font-size:13px;color:#6f6560;margin:18px 4px 0}
+
+/* Review */
+.sum{background:#fff;border:1px solid #ece6dc;border-radius:20px;padding:6px 20px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #f0ebe3;font-size:15px}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:#6f6560}
+.sum dd{margin:0;color:#211e1c;font-weight:600;text-align:right}
+.sum button{background:none;border:0;padding:0;margin-left:10px;font-size:13px;font-weight:600;color:#7a4a45;cursor:pointer;text-decoration:underline}
+.what{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.what li{display:flex;gap:12px}
+.what li span{flex:none;width:24px;height:24px;border-radius:50%;background:#efebe4;display:grid;place-items:center;font-size:12px;font-weight:600;color:#211e1c}
+
+/* Bottom bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ece6dc;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dock.up{transform:none}
+.dock-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.dock .info{flex:1;min-width:0;font-size:14px;color:#5e5357;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .info b{color:#211e1c}
+.cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#211e1c;color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,background .2s;white-space:nowrap}
+.cta:hover{background:#000;transform:translateY(-1px)}
+.cta.wait{pointer-events:none;opacity:.85}
+.cta .spin{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.cta.wait .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{max-width:1080px;margin:0 auto;padding:30px 20px 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;font-size:14px;color:#6f6560;border-top:1px solid #ece6dc}
+footer b{color:#211e1c;display:block;margin-bottom:2px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:560px){
+  .top img{width:96px}
+  .tab.hide-sm{display:none}
+  .call{padding:9px 14px}
+  .hello{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+
+<header class="top">
+<div class="top-in">
+<a href="/"><img src="/images/logo.png" width="1050" height="600" alt="Balanced Wellness Medical Spa home"></a>
+<nav class="tabs" aria-label="Main">
+<a class="tab" href="/book-now" aria-current="page">Book now</a>
+<a class="tab" href="/memberships-and-gift-cards">Memberships &amp; gift cards</a>
+<a class="tab hide-sm" href="/">Home</a>
+</nav>
+<a class="call" id="call" href="/contact">Call us</a>
+</div>
+</header>
+
+<div class="sub" aria-live="polite">
+<div class="sub-in" id="sub">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsport and Jonesborough, Tennessee</span>
+</div>
+</div>
+
+<main>
+<div class="hello">
+<div><b>Welcome to Balanced Wellness</b><p>Pick your location and treatment, then choose a time that suits you. New and returning clients welcome.</p></div>
+</div>
+
+<ol class="prog" aria-label="Booking steps">
+<li data-p="1" class="on">Location</li>
+<li data-p="2">Treatment</li>
+<li data-p="3">Time</li>
+</ol>
+
+<div class="stage">
+
+<section class="step show" id="step-location" aria-labelledby="h-loc">
+<h1 id="h-loc">Where would you like to visit?</h1>
+<p class="lead">Both spas are open Monday to Friday.</p>
+<div class="locs">
+<a class="loc rise" style="--i:0" href="#kingsport" data-loc="kingsport">
+<div class="pic"><img src="/images/locations/kingsport-reception.webp" width="1152" height="1536" alt="The reception area at Balanced Wellness in Kingsport"></div>
+<div class="body">
+<h3>Kingsport</h3>
+<span>1309 S John B Dennis Hwy, Suite 104</span>
+<span data-open="kingsport">Mon to Thu 10 AM to 7 PM, Fri 9 AM to 1 PM</span>
+<span class="go">Book in Kingsport</span>
+</div>
+</a>
+<a class="loc rise" style="--i:1" href="#jonesborough" data-loc="jonesborough">
+<div class="pic"><img src="/images/locations/jonesborough-exterior.webp" width="1536" height="1152" alt="The Balanced Wellness house on South Cherokee Street in Jonesborough"></div>
+<div class="body">
+<h3>Jonesborough</h3>
+<span>120 South Cherokee St</span>
+<span data-open="jonesborough">Mon to Thu 10 AM to 6 PM, Fri 9 AM to 1 PM</span>
+<span class="go">Book in Jonesborough</span>
+</div>
+</a>
+</div>
+</section>
+
+<section class="step" id="kingsport" data-step="treatment" aria-labelledby="h-k">
+<a class="back" href="#" data-back>&larr; Change location</a>
+<h2 id="h-k">What are you booking in Kingsport?</h2>
+<p class="lead">Choose a treatment to see open times.</p>
+<label class="search"><span class="sr">Search treatments</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search treatments" data-filter autocomplete="off"></label>
+<ul class="list">
+<li class="rise" style="--i:0"><a class="row" data-t="injectables" data-name="Injectables" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=69a13399-a3af-473d-ac62-d668fe67d09f"><span class="t"><b>Injectables</b><span class="d">Botox, Dysport, Daxxify and more</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:1"><a class="row" data-t="aesthetics" data-name="Facials and lasers" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=e0122ae6-3c58-4285-a2da-e575122443cd"><span class="t"><b>Facials and lasers</b><span class="d">Facials and laser treatments</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:2"><a class="row" data-t="iv" data-name="IV therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=6c74563c-48d8-4e3e-89da-dd6dd5de85a3"><span class="t"><b>IV therapy</b><span class="d">IV drips and infusions</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:3"><a class="row" data-t="weight" data-name="Medical weight loss" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=a31ce673-394d-4d20-8120-cc9bc8184387"><span class="t"><b>Medical weight loss</b><span class="d">Weight loss visits with a licensed provider</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:4"><a class="row" data-t="hormone" data-name="Hormone therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=537cfa3b-c2c2-4df3-9e8d-789a9144e60b"><span class="t"><b>Hormone therapy</b><span class="d">Hormone therapy visits</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:5"><a class="row" data-t="peptides" data-name="Peptide therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=8e46c3e7-bb87-486c-8137-6f785049fdaf"><span class="t"><b>Peptide therapy</b><span class="d">Peptide visits with a licensed provider</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:6"><a class="row" data-t="telehealth" data-name="Telehealth visit" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=dab26c97-295f-4bda-b8cc-2ccf4fb76ec7"><span class="t"><b>Telehealth visit</b><span class="d">Meet with a provider from home</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:7"><a class="row all" data-t="all" data-name="Full menu" href="https://booking.podium.com/medspa/01930831-564b-7342-98d8-620e43a707e7"><span class="t"><b>See the full menu</b><span class="d">Every treatment we offer in Kingsport</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+</ul>
+<p class="none" data-none>No match. Try another word, or see the full menu.</p>
+<p class="note">For medical treatments, a licensed provider reviews your health history and decides what is right for you.</p>
+</section>
+
+<section class="step" id="jonesborough" data-step="treatment" aria-labelledby="h-j">
+<a class="back" href="#" data-back>&larr; Change location</a>
+<h2 id="h-j">What are you booking in Jonesborough?</h2>
+<p class="lead">Choose a treatment to see open times.</p>
+<label class="search"><span class="sr">Search treatments</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search treatments" data-filter autocomplete="off"></label>
+<ul class="list">
+<li class="rise" style="--i:0"><a class="row" data-t="head-spa" data-name="Head Spa" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=75009979-794a-42b2-891c-68d0df51d4db"><span class="t"><b>Head Spa<span class="badge">Only here</span></b><span class="d">Scalp care and deep relaxation</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:1"><a class="row" data-t="injectables" data-name="Injectables" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=2f7a0316-3418-4ee9-ac36-f098d4fd8d91"><span class="t"><b>Injectables</b><span class="d">Botox, Dysport, Daxxify and more</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:2"><a class="row" data-t="facials" data-name="Facials" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=c6bd9c3e-d782-45e7-b6d5-3c21766a244b"><span class="t"><b>Facials</b><span class="d">Facials made for your skin</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:3"><a class="row" data-t="lashes" data-name="Lashes and brows" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=172f6176-59b4-4699-b5fb-519c20360d3a"><span class="t"><b>Lashes and brows</b><span class="d">Lash lifts, tints and brow care</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:4"><a class="row" data-t="waxing" data-name="Waxing" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=030aaf38-8f99-4ff7-a27f-106cc2092f51"><span class="t"><b>Waxing</b><span class="d">Waxing services</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:5"><a class="row" data-t="iv" data-name="IV therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=62686b65-a8e0-4bed-8514-a7bdc760214d"><span class="t"><b>IV therapy</b><span class="d">IV drips and infusions</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:6"><a class="row" data-t="weight" data-name="Medical weight loss" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=9f995fb0-d41b-45b2-9ad2-4bcafd10c28d"><span class="t"><b>Medical weight loss</b><span class="d">Weight loss visits with a licensed provider</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:7"><a class="row" data-t="hormone" data-name="Hormone therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=630985d4-7fa7-46b3-8ab4-9200ad3d8041"><span class="t"><b>Hormone therapy</b><span class="d">Hormone therapy visits</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:8"><a class="row" data-t="peptides" data-name="Peptide therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=61c5efca-a78d-4279-b4ec-0ebe14a327df"><span class="t"><b>Peptide therapy</b><span class="d">Peptide visits with a licensed provider</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:9"><a class="row" data-t="telehealth" data-name="Telehealth visit" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=b02c45ba-8d01-4d6c-9d3f-44b8991ad21e"><span class="t"><b>Telehealth visit</b><span class="d">Meet with a provider from home</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:10"><a class="row" data-t="add-ons" data-name="Add-ons" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/019c25c3-bfb8-7652-9b53-3b7f41adc505/services?category=78eb0417-f591-4419-a127-a23a2cf5ea05"><span class="t"><b>Add-ons</b><span class="d">Extras to pair with your visit</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:11"><a class="row all" data-t="all" data-name="Full menu" href="https://booking.podium.com/medspa/019c25c3-bfb8-7652-9b53-3b7f41adc505"><span class="t"><b>See the full menu</b><span class="d">Every treatment we offer in Jonesborough</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+</ul>
+<p class="none" data-none>No match. Try another word, or see the full menu.</p>
+<p class="note">For medical treatments, a licensed provider reviews your health history and decides what is right for you.</p>
+</section>
+
+<section class="step" id="step-time" aria-labelledby="h-time">
+<a class="back" href="#" data-back-t>&larr; Change treatment</a>
+<h2 id="h-time">Ready to pick your time</h2>
+<p class="lead">Here is your visit so far. Next you'll see open times and confirm your details.</p>
+<dl class="sum">
+<div><dt>Location</dt><dd><span id="s-loc"></span><button type="button" data-back>Change</button></dd></div>
+<div><dt>Treatment</dt><dd><span id="s-t"></span><button type="button" data-back-t>Change</button></dd></div>
+</dl>
+<ol class="what">
+<li><span>1</span>Pick a day and time that works for you.</li>
+<li><span>2</span>Add your name, phone and email.</li>
+<li><span>3</span>We text you a confirmation and a reminder before your visit.</li>
+</ol>
+<p class="note" id="s-med" hidden>For medical treatments, a licensed provider reviews your health history and decides what is right for you.</p>
+</section>
+
+</div>
+</main>
+
+<div class="dock" id="dock" aria-hidden="true">
+<div class="dock-in">
+<div class="info" id="dock-info"></div>
+<a class="cta" id="cta" href="#"><span class="spin" aria-hidden="true"></span><span id="cta-l">Choose a time</span></a>
+</div>
+</div>
+
+<footer>
+<div><b>Kingsport</b>1309 S John B Dennis Hwy, Suite 104, Kingsport, TN 37660<br><a href="tel:+14237651393">(423) 765-1393</a></div>
+<div><b>Jonesborough</b>120 South Cherokee St, Jonesborough, TN 37659<br><a href="tel:+14236462169">(423) 646-2169</a></div>
+<div><b>Questions before you book?</b>Call either spa and our team will help you choose.<br><a href="/">Back to the home page</a></div>
+</footer>
+
+<script>
+(function(){
+  var LOC = {
+    kingsport:{name:"Kingsport",addr:"1309 S John B Dennis Hwy, Suite 104, Kingsport",tel:"tel:+14237651393",phone:"(423) 765-1393",
+      hours:{1:[10,19],2:[10,19],3:[10,19],4:[10,19],5:[9,13]}},
+    jonesborough:{name:"Jonesborough",addr:"120 South Cherokee St, Jonesborough",tel:"tel:+14236462169",phone:"(423) 646-2169",
+      hours:{1:[10,18],2:[10,18],3:[10,18],4:[10,18],5:[9,13]}}
+  };
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var state={loc:null,row:null};
+  var dir=1;
+
+  function nowET(){
+    var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),h:(+p.hour%24)+(+p.minute)/60};
+  }
+  function fmt(h){var ap=h>=12?"PM":"AM";var hh=h%12||12;return hh+":00 "+ap}
+  function openText(id){
+    var n=nowET(),hrs=LOC[id].hours,t=hrs[n.day];
+    if(t&&n.h<t[1]) return {open:n.h>=t[0],txt:(n.h>=t[0]?"Open now":"Open today")+" "+fmt(t[0])+" to "+fmt(t[1])};
+    for(var i=1;i<8;i++){var d=(n.day+i)%7;if(hrs[d]) return {open:false,txt:"Closed now, opens "+(i===1?"tomorrow":DAYS[d])+" at "+fmt(hrs[d][0])}}
+    return {open:false,txt:""};
+  }
+  function subBar(id){
+    var s=$("#sub");
+    if(!id){s.innerHTML='<span>'+pin+'Kingsport and Jonesborough, Tennessee</span>';return}
+    var o=openText(id),L=LOC[id];
+    s.innerHTML='<span>'+pin+L.addr+'</span><span><i class="dot'+(o.open?'':' closed')+'"></i>'+o.txt+'</span>';
+    var c=$("#call");c.href=L.tel;c.textContent="Call "+L.name;
+  }
+  var pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
+  function podiumUrl(href){
+    try{
+      var u=new URL(href),q=new URLSearchParams(window.location.search);
+      q.forEach(function(v,k){if(k!=="location"&&k!=="treatment"&&!u.searchParams.has(k))u.searchParams.set(k,v)});
+      return u.toString();
+    }catch(e){return href}
+  }
+  function remember(id){try{localStorage.setItem("bw.preferredLocation",id)}catch(e){}}
+
+  function show(id){
+    $$(".step").forEach(function(s){s.classList.remove("show","rev")});
+    var el=document.getElementById(id);
+    el.classList.add("show");if(dir<0)el.classList.add("rev");
+    var p=id==="step-location"?1:id==="step-time"?3:2;
+    $$(".prog li").forEach(function(li){li.classList.toggle("on",+li.dataset.p<=p)});
+    var dock=$("#dock");
+    if(p===3){dock.classList.add("up");dock.setAttribute("aria-hidden","false")}
+    else{dock.classList.remove("up");dock.setAttribute("aria-hidden","true")}
+    var h=el.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
+    var top=$(".prog").getBoundingClientRect().top+window.scrollY-80;
+    if(window.scrollY>top) window.scrollTo({top:top,behavior:"smooth"});
+  }
+  function goLocation(push){
+    dir=-1;state.loc=null;state.row=null;subBar(null);
+    var c=$("#call");c.href="/contact";c.textContent="Call us";
+    show("step-location");
+    if(push)history.pushState({s:"loc"},"",location.pathname+cleanSearch());
+  }
+  function goTreatment(id,push,back){
+    dir=back?-1:1;state.loc=id;state.row=null;remember(id);subBar(id);
+    $$("#"+id+" .row").forEach(function(r){r.classList.remove("picked")});
+    show(id);
+    if(push)history.pushState({s:"t",loc:id},"",location.pathname+cleanSearch()+"#"+id);
+  }
+  function goTime(row,push){
+    dir=1;state.row=row;
+    $$(".row").forEach(function(r){r.classList.toggle("picked",r===row)});
+    var L=LOC[state.loc];
+    $("#s-loc").textContent=L.name;
+    $("#s-t").textContent=row.dataset.name;
+    $("#s-med").hidden=!row.hasAttribute("data-med");
+    $("#dock-info").innerHTML="<b>"+row.dataset.name+"</b> in "+L.name;
+    var cta=$("#cta");cta.href=podiumUrl(row.href);cta.classList.remove("wait");$("#cta-l").textContent="Choose a time";
+    setTimeout(function(){show("step-time")},row.dataset.t==="all"?0:180);
+    if(push)history.pushState({s:"time",loc:state.loc,t:row.dataset.t},"",location.pathname+cleanSearch()+"#"+state.loc+"/"+row.dataset.t);
+  }
+  function cleanSearch(){var q=new URLSearchParams(location.search);q.delete("location");q.delete("treatment");var s=q.toString();return s?"?"+s:""}
+
+  $$(".loc").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();goTreatment(a.dataset.loc,true)})});
+  $$(".row").forEach(function(a){a.addEventListener("click",function(e){
+    if(a.dataset.t==="all"){e.preventDefault();remember(state.loc);a.href=podiumUrl(a.href);window.location.href=a.href;return}
+    e.preventDefault();goTime(a,true)})});
+  $$("[data-back]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();goLocation(true)})});
+  $$("[data-back-t]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();goTreatment(state.loc,true,true)})});
+  $("#cta").addEventListener("click",function(){var c=this;c.classList.add("wait");$("#cta-l").textContent="Opening times";setTimeout(function(){c.classList.remove("wait");$("#cta-l").textContent="Choose a time"},6000)});
+
+  $$("[data-filter]").forEach(function(inp){inp.addEventListener("input",function(){
+    var sec=inp.closest(".step"),q=inp.value.trim().toLowerCase(),shown=0;
+    $$(".row",sec).forEach(function(r){var hit=!q||r.dataset.t==="all"||r.textContent.toLowerCase().indexOf(q)>-1;r.parentNode.style.display=hit?"":"none";if(hit&&r.dataset.t!=="all")shown++});
+    $("[data-none]",sec).style.display=shown?"none":"block";
+  })});
+
+  $$("[data-open]").forEach(function(s){var o=openText(s.dataset.open);if(o.txt)s.innerHTML='<i class="dot'+(o.open?'':' closed')+'"></i>'+o.txt});
+
+  function route(back){
+    var q=new URLSearchParams(location.search),h=location.hash.replace("#","").split("/");
+    var loc=LOC[h[0]]?h[0]:(LOC[q.get("location")]?q.get("location"):null);
+    var t=h[1]||q.get("treatment");
+    if(!loc){goLocation(false);return}
+    goTreatment(loc,false,back);
+    if(t){var row=$("#"+loc+' .row[data-t="'+t.replace(/[^a-z-]/g,"")+'"]');if(row&&t!=="all")goTime(row,false)}
+  }
+  window.addEventListener("popstate",function(){route(true)});
+  route();
+})();
+</script>
+</body>
+</html>

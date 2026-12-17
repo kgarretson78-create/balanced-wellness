@@ -19,6 +19,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#f7f3ec;color:#40373b;font:16px/1.55 'Open Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid #211e1c;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
 h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#211e1c;margin:0}
 button{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -76,7 +77,7 @@ main{max-width:720px;margin:0 auto;padding:28px 20px 140px}
 .locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .loc{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #ece6dc;border-radius:20px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
 .loc:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgba(33,30,28,.35);border-color:#d9d0c4}
-.loc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.loc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .loc:hover img{transform:scale(1.03)}
 .loc .pic{overflow:hidden}
 .loc .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5e5357}
@@ -182,7 +183,7 @@ footer a:hover{text-decoration:underline}
 <p class="lead">Both spas are open Monday to Friday.</p>
 <div class="locs">
 <a class="loc rise" style="--i:0" href="#kingsport" data-loc="kingsport">
-<div class="pic"><img src="/images/locations/kingsport-reception.webp" width="1152" height="1536" alt="The reception area at Balanced Wellness in Kingsport" style="object-position:50% 40%"></div>
+<div class="pic"><img src="/images/locations/kingsport-reception.webp" width="1152" height="1536" alt="The reception area at Balanced Wellness in Kingsport" style="object-position:50% 42%"></div>
 <div class="body">
 <h3>Kingsport</h3>
 <span>1309 S John B Dennis Hwy, Suite 104</span>
@@ -191,7 +192,7 @@ footer a:hover{text-decoration:underline}
 </div>
 </a>
 <a class="loc rise" style="--i:1" href="#jonesborough" data-loc="jonesborough">
-<div class="pic"><img src="/images/locations/jonesborough-exterior.webp" width="1536" height="1152" alt="The Balanced Wellness house on South Cherokee Street in Jonesborough"></div>
+<div class="pic"><img src="/images/locations/jonesborough-exterior.webp" width="1536" height="1152" alt="The Balanced Wellness house on South Cherokee Street in Jonesborough" style="object-position:50% 62%"></div>
 <div class="body">
 <h3>Jonesborough</h3>
 <span>120 South Cherokee St</span>
@@ -209,7 +210,7 @@ footer a:hover{text-decoration:underline}
 <label class="search"><span class="sr">Search treatments</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search treatments" data-filter autocomplete="off"></label>
 <ul class="list">
 <li class="rise" style="--i:0"><a class="row" data-t="injectables" data-name="Injectables" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=69a13399-a3af-473d-ac62-d668fe67d09f"><span class="t"><b>Injectables</b><span class="d">Botox, Dysport, Daxxify and more</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-<li class="rise" style="--i:1"><a class="row" data-t="aesthetics" data-name="Facials and lasers" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=e0122ae6-3c58-4285-a2da-e575122443cd"><span class="t"><b>Facials and lasers</b><span class="d">Facials and laser treatments</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+<li class="rise" style="--i:1"><a class="row" data-t="aesthetics" data-name="Skin and lasers" href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=e0122ae6-3c58-4285-a2da-e575122443cd"><span class="t"><b>Skin and lasers</b><span class="d">Lasers, microneedling, peels and facials</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
 <li class="rise" style="--i:2"><a class="row" data-t="iv" data-name="IV therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=6c74563c-48d8-4e3e-89da-dd6dd5de85a3"><span class="t"><b>IV therapy</b><span class="d">IV drips and infusions</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
 <li class="rise" style="--i:3"><a class="row" data-t="weight" data-name="Medical weight loss" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=a31ce673-394d-4d20-8120-cc9bc8184387"><span class="t"><b>Medical weight loss</b><span class="d">Weight loss visits with a licensed provider</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
 <li class="rise" style="--i:4"><a class="row" data-t="hormone" data-name="Hormone therapy" data-med href="https://balanced-wellness-medical-spa.portal.podium.com/locations/01930831-564b-7342-98d8-620e43a707e7/services?category=537cfa3b-c2c2-4df3-9e8d-789a9144e60b"><span class="t"><b>Hormone therapy</b><span class="d">Hormone therapy visits</span></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
@@ -255,7 +256,7 @@ footer a:hover{text-decoration:underline}
 <ol class="what">
 <li><span>1</span>Pick a day and time that works for you.</li>
 <li><span>2</span>Add your name, phone and email.</li>
-<li><span>3</span>We text you a confirmation and a reminder before your visit.</li>
+<li><span>3</span>Confirm your booking.</li>
 </ol>
 <p class="note" id="s-med" hidden>For medical treatments, a licensed provider reviews your health history and decides what is right for you.</p>
 </section>

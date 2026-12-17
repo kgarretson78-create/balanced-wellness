@@ -76,7 +76,7 @@ main{max-width:720px;margin:0 auto;padding:28px 20px 140px}
 .locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .loc{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #ece6dc;border-radius:20px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
 .loc:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgba(33,30,28,.35);border-color:#d9d0c4}
-.loc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.loc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .loc:hover img{transform:scale(1.03)}
 .loc .pic{overflow:hidden}
 .loc .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#5e5357}
@@ -182,7 +182,7 @@ footer a:hover{text-decoration:underline}
 <p class="lead">Both spas are open Monday to Friday.</p>
 <div class="locs">
 <a class="loc rise" style="--i:0" href="#kingsport" data-loc="kingsport">
-<div class="pic"><img src="/images/locations/kingsport-reception.webp" width="1152" height="1536" alt="The reception area at Balanced Wellness in Kingsport"></div>
+<div class="pic"><img src="/images/locations/kingsport-reception.webp" width="1152" height="1536" alt="The reception area at Balanced Wellness in Kingsport" style="object-position:50% 40%"></div>
 <div class="body">
 <h3>Kingsport</h3>
 <span>1309 S John B Dennis Hwy, Suite 104</span>

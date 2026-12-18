@@ -23,6 +23,8 @@ function warm(css) {
 }
 const accents = [
   ":root{--background:34 100% 97%;--foreground:17 29% 17%;--secondary:21 66% 91%;--blush:18 66% 75%;--blush-ink:14 45% 34%;--gold:39 67% 55%;--gold-ink:32 70% 29%;--champagne:38 75% 73%;--ring:32 70% 29%}",
+  'aside[aria-label="Head Spa in Jonesborough"]{background:#fff0e3!important;color:#38261f!important;border-color:#dfbd99!important}',
+  'aside[aria-label="Holiday offers"]{background:#38261f!important;color:#fff9f1!important}',
   ".bw-hero-rule{background:#b67b21}",
   ".bw-site-header .bw-header-book{background:#d9a441;color:#302019;border-color:#ac731b}",
   ".bw-site-header .bw-header-book:hover{background:#38261f;color:#fff9f1}",
